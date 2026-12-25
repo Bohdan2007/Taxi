@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Диспетчерська таксопарку</title>
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">T</span>
+            <div>
+                <div class="brand-name">Таксопарк</div>
+                <div class="brand-sub">диспетчерська</div>
+            </div>
+        </div>
+
+        <nav class="tabs" role="tablist">
+            <button class="tab active" role="tab" data-tab="cars">
+                <span class="tab-icon" aria-hidden="true">🚕</span>
+                <span class="tab-text">Автомобілі</span>
+                <span class="count" id="carsCount">0</span>
+            </button>
+            <button class="tab" role="tab" data-tab="drivers">
+                <span class="tab-icon" aria-hidden="true">👤</span>
+                <span class="tab-text">Водії</span>
+                <span class="count" id="driversCount">0</span>
+            </button>
+        </nav>
+
+        <button class="theme-btn" id="themeBtn" aria-label="Змінити тему">
+            <span aria-hidden="true">◐</span> Тема
+        </button>
+    </aside>
+
+    <main class="content">
+        <section class="stats" id="stats"></section>
+
+        <section class="panel">
+            <div class="toolbar">
+                <input type="search" id="search" placeholder="Пошук по таблиці..." aria-label="Пошук">
+                <div class="spacer"></div>
+                <button class="btn ghost" id="csvBtn">Експорт CSV</button>
+                <button class="btn ghost danger" id="deleteAllBtn">Видалити всі</button>
+                <button class="btn primary" id="addBtn">Додати</button>
+            </div>
+
+            <div class="table-wrap">
+                <table id="table"><thead></thead><tbody></tbody></table>
+                <div class="state" id="state"></div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<dialog id="carDialog">
+    <form id="carForm" novalidate>
+        <h2 id="carFormTitle"></h2>
+        <div class="field">
+            <label for="carBrand">Марка</label>
+            <input id="carBrand" type="text">
+            <span class="err" id="err-brand"></span>
+        </div>
+        <div class="field">
+            <label for="carModel">Модель</label>
+            <input id="carModel" type="text">
+            <span class="err" id="err-model"></span>
+        </div>
+        <div class="field">
+            <label for="carEngine">Об'єм двигуна, л (0 для електромобіля)</label>
+            <input id="carEngine" type="number" step="0.1">
+            <span class="err" id="err-engineVolume"></span>
+        </div>
+        <div class="field">
+            <label for="carYear">Рік випуску</label>
+            <input id="carYear" type="number" step="1">
+            <span class="err" id="err-year"></span>
+        </div>
+        <p class="form-error" id="carFormError"></p>
+        <div class="actions">
+            <button type="button" class="btn ghost" id="carCancel">Скасувати</button>
+            <button type="submit" class="btn primary" id="carSave">Зберегти</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="driverDialog">
+    <form id="driverForm" novalidate>
+        <h2 id="driverFormTitle"></h2>
+        <div class="field">
+            <label for="driverName">ПІБ</label>
+            <input id="driverName" type="text">
+            <span class="err" id="err-fullName"></span>
+        </div>
+        <div class="field">
+            <label for="driverRating">Рейтинг (0-5)</label>
+            <input id="driverRating" type="number" step="0.1">
+            <span class="err" id="err-rating"></span>
+        </div>
+        <div class="field">
+            <label for="driverCar">Автомобіль</label>
+            <select id="driverCar"></select>
+            <span class="err" id="err-carId"></span>
+        </div>
+        <div class="field check">
+            <input id="driverBusy" type="checkbox">
+            <label for="driverBusy">Зараз на замовленні</label>
+        </div>
+        <p class="form-error" id="driverFormError"></p>
+        <div class="actions">
+            <button type="button" class="btn ghost" id="driverCancel">Скасувати</button>
+            <button type="submit" class="btn primary" id="driverSave">Зберегти</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="confirmDialog">
+    <h2>Підтвердження</h2>
+    <p id="confirmText"></p>
+    <div class="actions">
+        <button class="btn ghost" id="confirmNo">Скасувати</button>
+        <button class="btn danger-solid" id="confirmYes">Видалити</button>
+    </div>
+</dialog>
+
+<dialog id="driversDialog">
+    <h2 id="driversTitle"></h2>
+    <ul class="plain" id="driversList"></ul>
+    <div class="actions"><button class="btn ghost" id="driversClose">Закрити</button></div>
+</dialog>
+
+<div id="toasts" aria-live="polite"></div>
+<script src="app.js?v=3"></script>
+</body>
+</html>
